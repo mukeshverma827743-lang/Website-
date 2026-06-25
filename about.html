@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Neeraj Classes – Kabrai, Mahoba</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --brown-900: #2E1A08;
+      --brown-700: #5C3410;
+      --brown-500: #8B4F1C;
+      --brown-300: #C47C3A;
+      --yellow-500: #E8A820;
+      --yellow-300: #F5C842;
+      --yellow-100: #FDF3D7;
+      --yellow-50:  #FFFBF0;
+      --surface:    #FEFCF7;
+      --border:     #E8D5B0;
+      --text-900:   #1A0E04;
+      --text-600:   #5C3D1E;
+      --text-400:   #8B6540;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+      background: var(--surface);
+      color: var(--text-900);
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 200;
+      background: var(--brown-900);
+      height: 64px;
+      display: flex; align-items: center;
+      padding: 0 6%;
+      border-bottom: 2px solid var(--brown-700);
+    }
+    .nav-inner {
+      width: 100%; max-width: 1140px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand-icon {
+      width: 38px; height: 38px; border-radius: 8px;
+      background: var(--yellow-500);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; font-weight: 800; color: var(--brown-900);
+    }
+    .brand-name { color: var(--yellow-300); font-size: 1.15rem; font-weight: 700; letter-spacing: 0.3px; }
+    .brand-sub  { color: var(--brown-300); font-size: 0.68rem; display: block; letter-spacing: 1px; text-transform: uppercase; margin-top: -3px; }
+
+    .nav-links { display: flex; gap: 28px; list-style: none; }
+    .nav-links a {
+      color: #C8A87A; text-decoration: none;
+      font-size: 0.88rem; font-weight: 500; letter-spacing: 0.3px;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover, .nav-links a.active { color: var(--yellow-300); }
+
+    .nav-cta {
+      background: var(--yellow-500); color: var(--brown-900);
+      padding: 8px 20px; border-radius: 6px;
+      font-size: 0.85rem; font-weight: 700;
+      text-decoration: none; white-space: nowrap;
+      transition: background 0.15s;
+    }
+    .nav-cta:hover { background: var(--yellow-300); }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .hamburger span { width: 24px; height: 2px; background: var(--yellow-300); border-radius: 2px; display: block; }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      background: var(--brown-900);
+      display: flex; align-items: center;
+      padding: 80px 6% 60px;
+    }
+    .hero-inner {
+      max-width: 1140px; margin: 0 auto; width: 100%;
+      display: grid; grid-template-columns: 1fr 420px; gap: 64px; align-items: center;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(232,168,32,0.12);
+      border: 1px solid rgba(232,168,32,0.3);
+      color: var(--yellow-300); font-size: 0.78rem; font-weight: 600;
+      padding: 6px 14px; border-radius: 4px;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+      font-weight: 800; color: #fff;
+      line-height: 1.15; letter-spacing: -0.5px;
+      margin-bottom: 18px;
+    }
+    .hero h1 em { color: var(--yellow-400, #F5C842); font-style: normal; }
+    .hero-desc {
+      font-size: 1rem; color: #A08060; line-height: 1.7;
+      max-width: 480px; margin-bottom: 32px;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 48px; }
+    .btn-gold {
+      background: var(--yellow-500); color: var(--brown-900);
+      padding: 12px 28px; border-radius: 7px;
+      font-size: 0.92rem; font-weight: 700;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: background 0.15s, transform 0.15s;
+    }
+    .btn-gold:hover { background: var(--yellow-300); transform: translateY(-1px); }
+    .btn-ghost {
+      background: transparent; color: var(--yellow-300);
+      padding: 11px 28px; border-radius: 7px;
+      font-size: 0.92rem; font-weight: 600;
+      text-decoration: none; border: 1.5px solid rgba(232,168,32,0.4);
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .btn-ghost:hover { border-color: var(--yellow-300); color: #fff; }
+
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 0; border: 1px solid var(--brown-700);
+      border-radius: 10px; overflow: hidden;
+    }
+    .hstat {
+      padding: 18px 16px; text-align: center;
+      border-right: 1px solid var(--brown-700);
+    }
+    .hstat:last-child { border-right: none; }
+    .hstat-num { font-size: 1.6rem; font-weight: 800; color: var(--yellow-400, #F5C842); line-height: 1; margin-bottom: 4px; }
+    .hstat-label { font-size: 0.72rem; color: #8A6848; font-weight: 500; letter-spacing: 0.5px; text-transform: uppercase; }
+
+    /* Hero card panel */
+    .hero-panel {
+      background: var(--brown-700);
+      border: 1px solid #7A4A22;
+      border-radius: 14px; overflow: hidden;
+    }
+    .panel-header {
+      background: var(--brown-500);
+      padding: 18px 24px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .panel-header-icon { font-size: 1.4rem; }
+    .panel-header-text { color: var(--yellow-100); font-weight: 700; font-size: 1rem; }
+    .panel-header-sub  { color: var(--brown-300); font-size: 0.78rem; }
+    .panel-courses { padding: 6px 0; }
+    .pcourse {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .pcourse:last-child { border-bottom: none; }
+    .pcourse-left { display: flex; align-items: center; gap: 12px; }
+    .pcourse-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--yellow-500); flex-shrink: 0;
+    }
+    .pcourse-name { color: #E8CFA0; font-size: 0.9rem; font-weight: 600; }
+    .pcourse-sub  { color: #8A6848; font-size: 0.75rem; margin-top: 2px; }
+    .pcourse-badge {
+      background: rgba(232,168,32,0.12);
+      color: var(--yellow-300); font-size: 0.7rem; font-weight: 700;
+      padding: 3px 10px; border-radius: 20px;
+      border: 1px solid rgba(232,168,32,0.25);
+    }
+    .panel-footer {
+      padding: 16px 24px;
+      background: rgba(0,0,0,0.15);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .panel-footer-text { color: #8A6848; font-size: 0.8rem; }
+    .panel-footer-num { color: var(--yellow-400, #F5C842); font-weight: 700; font-size: 0.9rem; }
+
+    /* ─── SECTION COMMONS ─── */
+    .section { padding: 80px 6%; }
+    .section-inner { max-width: 1140px; margin: 0 auto; }
+    .section-header { margin-bottom: 48px; }
+    .section-header.center { text-align: center; }
+    .eyebrow {
+      display: inline-block; font-size: 0.72rem; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: var(--brown-500); margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 800; color: var(--brown-900);
+      line-height: 1.2; letter-spacing: -0.3px;
+    }
+    .section-title span { color: var(--brown-500); }
+    .rule {
+      width: 48px; height: 3px;
+      background: var(--yellow-500);
+      border-radius: 3px; margin-top: 14px;
+    }
+    .rule.center { margin: 14px auto 0; }
+    .section-body {
+      font-size: 0.98rem; color: var(--text-600);
+      line-height: 1.75; margin-top: 16px; max-width: 600px;
+    }
+    .section-body.center { margin: 16px auto 0; text-align: center; }
+
+    /* ─── ABOUT ─── */
+    #about { background: var(--yellow-50); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 72px; align-items: center;
+    }
+    .about-visual {
+      background: var(--brown-700);
+      border-radius: 14px;
+      padding: 40px;
+      border: 1px solid #7A4A22;
+    }
+    .teacher-card {
+      background: var(--brown-900);
+      border-radius: 10px; padding: 28px;
+      text-align: center; margin-bottom: 20px;
+    }
+    .teacher-avatar {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: var(--yellow-500);
+      margin: 0 auto 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+    }
+    .teacher-name { color: var(--yellow-100); font-size: 1.15rem; font-weight: 700; margin-bottom: 4px; }
+    .teacher-role { color: var(--brown-300); font-size: 0.8rem; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; }
+    .teacher-subjects {
+      display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 14px;
+    }
+    .subj-tag {
+      background: rgba(232,168,32,0.12); color: var(--yellow-300);
+      font-size: 0.72rem; font-weight: 600; padding: 3px 10px;
+      border-radius: 4px; border: 1px solid rgba(232,168,32,0.2);
+    }
+    .about-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .fact {
+      background: var(--brown-900); border-radius: 8px;
+      padding: 16px; text-align: center;
+    }
+    .fact-n { font-size: 1.5rem; font-weight: 800; color: var(--yellow-400, #F5C842); }
+    .fact-l { font-size: 0.73rem; color: var(--brown-300); margin-top: 3px; text-transform: uppercase; letter-spacing: 0.8px; }
+
+    .about-points { list-style: none; margin-top: 28px; display: flex; flex-direction: column; gap: 16px; }
+    .about-points li {
+      display: flex; gap: 14px; align-items: flex-start;
+      padding: 16px; background: var(--surface);
+      border-radius: 10px; border: 1px solid var(--border);
+    }
+    .pt-icon {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: var(--yellow-100); flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+    }
+    .pt-title { font-size: 0.92rem; font-weight: 700; color: var(--brown-900); margin-bottom: 3px; }
+    .pt-desc  { font-size: 0.82rem; color: var(--text-600); line-height: 1.5; }
+
+    /* ─── EDUCATION / COURSES ─── */
+    #education { background: var(--surface); }
+    .courses-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .course-card {
+      border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden;
+      background: #fff;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .course-card:hover { box-shadow: 0 8px 32px rgba(92,52,16,0.1); transform: translateY(-3px); }
+    .cc-head {
+      padding: 28px 24px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .cc-head.brown { background: var(--brown-900); }
+    .cc-head.amber { background: var(--brown-700); }
+    .cc-head.dark  { background: #1E0F04; }
+    .cc-class {
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--yellow-400, #F5C842);
+      margin-bottom: 8px;
+    }
+    .cc-title {
+      font-size: 1.3rem; font-weight: 800; color: #fff;
+      line-height: 1.2; margin-bottom: 10px;
+    }
+    .cc-subjects {
+      display: flex; gap: 6px; flex-wrap: wrap;
+    }
+    .cc-subj {
+      background: rgba(232,168,32,0.15); color: var(--yellow-300);
+      font-size: 0.72rem; font-weight: 600;
+      padding: 3px 10px; border-radius: 4px;
+    }
+    .cc-body { padding: 22px 24px; }
+    .cc-list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 22px; }
+    .cc-list li {
+      display: flex; gap: 10px; align-items: flex-start;
+      font-size: 0.87rem; color: var(--text-600); line-height: 1.5;
+    }
+    .cc-list li::before {
+      content: '✓';
+      color: var(--brown-500); font-weight: 700; flex-shrink: 0; margin-top: 1px;
+    }
+    .cc-enroll {
+      display: block; text-align: center;
+      background: var(--yellow-100); color: var(--brown-700);
+      padding: 10px; border-radius: 7px;
+      font-size: 0.85rem; font-weight: 700;
+      text-decoration: none; border: 1.5px solid var(--yellow-500);
+      transition: background 0.15s;
+    }
+    .cc-enroll:hover { background: var(--yellow-500); color: var(--brown-900); }
+
+    /* ─── FEATURES STRIP ─── */
+    .features-strip {
+      background: var(--brown-900);
+      padding: 56px 6%;
+      border-top: 1px solid var(--brown-700);
+      border-bottom: 1px solid var(--brown-700);
+    }
+    .features-inner { max-width: 1140px; margin: 0 auto; }
+    .features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; }
+    .feat {
+      padding: 28px 24px;
+      border-right: 1px solid var(--brown-700);
+    }
+    .feat:last-child { border-right: none; }
+    .feat-icon { font-size: 1.6rem; margin-bottom: 14px; display: block; }
+    .feat-title { color: var(--yellow-100); font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; }
+    .feat-desc  { color: #7A5A38; font-size: 0.82rem; line-height: 1.6; }
+
+    /* ─── CONTACT ─── */
+    #contact { background: var(--yellow-50); border-top: 1px solid var(--border); }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 56px; align-items: start;
+    }
+    .contact-details { display: flex; flex-direction: column; gap: 20px; }
+    .cinfo-row {
+      display: flex; gap: 16px; align-items: flex-start;
+      padding: 18px; background: var(--surface);
+      border-radius: 10px; border: 1px solid var(--border);
+    }
+    .cinfo-icon {
+      width: 42px; height: 42px; border-radius: 8px;
+      background: var(--brown-900);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .cinfo-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--brown-300); margin-bottom: 4px; }
+    .cinfo-value { font-size: 0.95rem; font-weight: 600; color: var(--brown-900); }
+    .cinfo-value a { color: var(--brown-700); text-decoration: none; }
+    .cinfo-value a:hover { color: var(--brown-500); }
+
+    .map-box {
+      background: var(--brown-900); border-radius: 10px;
+      padding: 24px; margin-top: 4px;
+      border: 1px solid var(--brown-700);
+    }
+    .map-box p { color: #8A6848; font-size: 0.85rem; line-height: 1.6; }
+    .map-box strong { color: var(--yellow-300); }
+
+    /* Contact form */
+    .contact-form {
+      background: var(--surface); border-radius: 14px;
+      padding: 36px; border: 1px solid var(--border);
+    }
+    .form-title { font-size: 1.15rem; font-weight: 800; color: var(--brown-900); margin-bottom: 6px; }
+    .form-subtitle { font-size: 0.85rem; color: var(--text-400); margin-bottom: 28px; }
+    .fg { margin-bottom: 16px; }
+    .fg label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--text-600); margin-bottom: 6px; letter-spacing: 0.3px; text-transform: uppercase; }
+    .fg input, .fg select, .fg textarea {
+      width: 100%; padding: 11px 14px;
+      border: 1.5px solid var(--border); border-radius: 7px;
+      font-family: inherit; font-size: 0.92rem;
+      color: var(--text-900); background: #fff;
+      transition: border-color 0.15s; outline: none;
+    }
+    .fg input:focus, .fg select:focus, .fg textarea:focus { border-color: var(--yellow-500); }
+    .fg textarea { height: 110px; resize: vertical; }
+    .fg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .submit-btn {
+      width: 100%; padding: 13px;
+      background: var(--brown-900); color: var(--yellow-300);
+      font-size: 0.92rem; font-weight: 700;
+      border: none; border-radius: 7px; cursor: pointer;
+      transition: background 0.15s;
+      letter-spacing: 0.3px;
+    }
+    .submit-btn:hover { background: var(--brown-700); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--brown-900);
+      padding: 48px 6% 28px;
+      border-top: 2px solid var(--brown-700);
+    }
+    .footer-inner { max-width: 1140px; margin: 0 auto; }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr;
+      gap: 48px; padding-bottom: 36px;
+      border-bottom: 1px solid var(--brown-700);
+      margin-bottom: 28px;
+    }
+    .footer-brand-name { color: var(--yellow-300); font-size: 1.2rem; font-weight: 800; margin-bottom: 10px; }
+    .footer-brand-desc { color: #5A3A1A; font-size: 0.85rem; line-height: 1.6; max-width: 280px; }
+    .footer-col h4 { color: var(--yellow-100); font-size: 0.8rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 16px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul li a { color: #5A3A1A; font-size: 0.85rem; text-decoration: none; transition: color 0.15s; }
+    .footer-col ul li a:hover { color: var(--yellow-300); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer-copy { color: #3A2010; font-size: 0.78rem; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 960px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-panel { display: none; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .courses-grid { grid-template-columns: 1fr 1fr; }
+      .features-grid { grid-template-columns: 1fr 1fr; }
+      .feat { border-bottom: 1px solid var(--brown-700); }
+      .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .nav-links, .nav-cta { display: none; }
+      .nav-links.open {
+        display: flex; flex-direction: column;
+        position: absolute; top: 64px; left: 0; right: 0;
+        background: var(--brown-900); padding: 20px 6%;
+        gap: 16px; border-top: 1px solid var(--brown-700);
+      }
+      .nav-links.open + .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .courses-grid { grid-template-columns: 1fr; }
+      .features-grid { grid-template-columns: 1fr 1fr; }
+      .hero-stats { grid-template-columns: 1fr 1fr 1fr; }
+      .fg-row { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 28px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-brand" href="#home">
+      <div class="brand-icon">NC</div>
+      <div>
+        <div class="brand-name">Neeraj Classes</div>
+        <span class="brand-sub">Kabrai · Mahoba</span>
+      </div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Courses</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta" id="navCta">Admission Lein</a>
+    <button class="hamburger" id="hamburger" onclick="toggleNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">📚 Kabrai, Mahoba · Uttar Pradesh</div>
+      <h1>Science aur Maths<br/>mein <em>Seedhi Pakad</em></h1>
+      <p class="hero-desc">
+        Class 9th–10th Maths & Science aur 11th–12th Chemistry ke liye Mahoba ka bharosemand coaching centre.
+        Clear concepts, regular practice, aur personal attention — yahi hamaari pehchaan hai.
+      </p>
+      <div class="hero-actions">
+        <a href="#education" class="btn-gold">Courses Dekhein</a>
+        <a href="#contact" class="btn-ghost">Admission Ke Liye Call Karein</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat">
+          <div class="hstat-num">500+</div>
+          <div class="hstat-label">Students</div>
+        </div>
+        <div class="hstat">
+          <div class="hstat-num">95%</div>
+          <div class="hstat-label">Pass Rate</div>
+        </div>
+        <div class="hstat">
+          <div class="hstat-num">10+</div>
+          <div class="hstat-label">Saal ka Tajurba</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right panel -->
+    <div class="hero-panel">
+      <div class="panel-header">
+        <div class="panel-header-icon">🎓</div>
+        <div>
+          <div class="panel-header-text">Courses 2024–25</div>
+          <div class="panel-header-sub">Abhi Seats Available Hain</div>
+        </div>
+      </div>
+      <div class="panel-courses">
+        <div class="pcourse">
+          <div class="pcourse-left">
+            <div class="pcourse-dot"></div>
+            <div>
+              <div class="pcourse-name">Class 9th</div>
+              <div class="pcourse-sub">Maths + Science</div>
+            </div>
+          </div>
+          <span class="pcourse-badge">Open</span>
+        </div>
+        <div class="pcourse">
+          <div class="pcourse-left">
+            <div class="pcourse-dot"></div>
+            <div>
+              <div class="pcourse-name">Class 10th</div>
+              <div class="pcourse-sub">Maths + Science</div>
+            </div>
+          </div>
+          <span class="pcourse-badge">Open</span>
+        </div>
+        <div class="pcourse">
+          <div class="pcourse-left">
+            <div class="pcourse-dot"></div>
+            <div>
+              <div class="pcourse-name">Class 11th</div>
+              <div class="pcourse-sub">Chemistry</div>
+            </div>
+          </div>
+          <span class="pcourse-badge">Open</span>
+        </div>
+        <div class="pcourse">
+          <div class="pcourse-left">
+            <div class="pcourse-dot"></div>
+            <div>
+              <div class="pcourse-name">Class 12th</div>
+              <div class="pcourse-sub">Chemistry</div>
+            </div>
+          </div>
+          <span class="pcourse-badge">Open</span>
+        </div>
+      </div>
+      <div class="panel-footer">
+        <span class="panel-footer-text">Sampark Karein:</span>
+        <span class="panel-footer-num">+91 63070 50621</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+
+      <!-- Visual column -->
+      <div class="about-visual">
+        <div class="teacher-card">
+          <div class="teacher-avatar">👨‍🏫</div>
+          <div class="teacher-name">Neeraj Sir</div>
+          <div class="teacher-role">Founder & Lead Teacher</div>
+          <div class="teacher-subjects">
+            <span class="subj-tag">Maths</span>
+            <span class="subj-tag">Science</span>
+            <span class="subj-tag">Chemistry</span>
+          </div>
+        </div>
+        <div class="about-facts">
+          <div class="fact"><div class="fact-n">10+</div><div class="fact-l">Years Teaching</div></div>
+          <div class="fact"><div class="fact-n">500+</div><div class="fact-l">Students Padhe</div></div>
+          <div class="fact"><div class="fact-n">95%</div><div class="fact-l">Board Results</div></div>
+          <div class="fact"><div class="fact-n">4</div><div class="fact-l">Classes Covered</div></div>
+        </div>
+      </div>
+
+      <!-- Text column -->
+      <div>
+        <div class="section-header">
+          <span class="eyebrow">Hamare Baare Mein</span>
+          <h2 class="section-title">Neeraj Classes —<br/><span>Concept Clear Karo</span></h2>
+          <div class="rule"></div>
+          <p class="section-body">
+            Kabrai, Mahoba mein sthit Neeraj Classes ek vishwasniya coaching centre hai jo 9th se 12th class ke students ko Maths, Science aur Chemistry mein buniyaadi samajh dene par dhyan deta hai.
+            Hum sirf exam pass karana nahi, balki har concept ko clearly samjhane mein believe karte hain.
+          </p>
+        </div>
+        <ul class="about-points">
+          <li>
+            <div class="pt-icon">📖</div>
+            <div>
+              <div class="pt-title">NCERT-Based Teaching</div>
+              <div class="pt-desc">Poori padhai NCERT syllabus ke hisaab se — UP Board aur CBSE dono ke liye equally useful.</div>
+            </div>
+          </li>
+          <li>
+            <div class="pt-icon">✏️</div>
+            <div>
+              <div class="pt-title">Regular Tests & Practice</div>
+              <div class="pt-desc">Har week chapter tests aur monthly model papers se students ki tayari pakki hoti hai.</div>
+            </div>
+          </li>
+          <li>
+            <div class="pt-icon">🎯</div>
+            <div>
+              <div class="pt-title">Personal Attention</div>
+              <div class="pt-desc">Chhote batches mein padhate hain taaki har student ka doubt seedha teacher se clear ho sake.</div>
+            </div>
+          </li>
+          <li>
+            <div class="pt-icon">📋</div>
+            <div>
+              <div class="pt-title">Study Notes Diye Jaate Hain</div>
+              <div class="pt-desc">Har topic ke liye handwritten notes aur practice sheets diye jate hain — revision asaan hoti hai.</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES STRIP -->
+<div class="features-strip">
+  <div class="features-inner">
+    <div class="features-grid">
+      <div class="feat">
+        <span class="feat-icon">🏫</span>
+        <div class="feat-title">Offline Classroom</div>
+        <div class="feat-desc">Kabrai, Mahoba mein proper classroom setup. Morning aur evening batches available hain.</div>
+      </div>
+      <div class="feat">
+        <span class="feat-icon">📊</span>
+        <div class="feat-title">Progress Tracking</div>
+        <div class="feat-desc">Parents ko regular feedback milta hai — marks aur progress dono track hote hain.</div>
+      </div>
+      <div class="feat">
+        <span class="feat-icon">🔬</span>
+        <div class="feat-title">Science Practical Help</div>
+        <div class="feat-desc">9th–10th Science practical aur diagrams par alag se dhyan diya jata hai.</div>
+      </div>
+      <div class="feat">
+        <span class="feat-icon">💬</span>
+        <div class="feat-title">Doubt Session Daily</div>
+        <div class="feat-desc">Class ke baad doubt session — koi bhi sawaal chhota nahi hota, sabka jawab milega.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COURSES -->
+<section class="section" id="education">
+  <div class="section-inner">
+    <div class="section-header center">
+      <span class="eyebrow">Hamare Courses</span>
+      <h2 class="section-title">Kaunsi <span>Class ke Liye?</span></h2>
+      <div class="rule center"></div>
+      <p class="section-body center">Teen focused courses — aapki class ke hisaab se seedhi tayari.</p>
+    </div>
+    <div class="courses-grid">
+
+      <!-- 9th & 10th Maths -->
+      <div class="course-card">
+        <div class="cc-head brown">
+          <div class="cc-class">Class 9th & 10th</div>
+          <div class="cc-title">Mathematics</div>
+          <div class="cc-subjects">
+            <span class="cc-subj">Algebra</span>
+            <span class="cc-subj">Geometry</span>
+            <span class="cc-subj">Trigonometry</span>
+          </div>
+        </div>
+        <div class="cc-body">
+          <ul class="cc-list">
+            <li>Number System, Polynomials, Linear Equations</li>
+            <li>Triangles, Circles, Constructions</li>
+            <li>Statistics aur Probability</li>
+            <li>Mensuration — Area aur Volume</li>
+            <li>Trigonometry (10th ke liye)</li>
+            <li>Board exam pattern par practice</li>
+          </ul>
+          <a href="#contact" class="cc-enroll">Admission Lein →</a>
+        </div>
+      </div>
+
+      <!-- 9th & 10th Science -->
+      <div class="course-card">
+        <div class="cc-head amber">
+          <div class="cc-class">Class 9th & 10th</div>
+          <div class="cc-title">Science</div>
+          <div class="cc-subjects">
+            <span class="cc-subj">Physics</span>
+            <span class="cc-subj">Chemistry</span>
+            <span class="cc-subj">Biology</span>
+          </div>
+        </div>
+        <div class="cc-body">
+          <ul class="cc-list">
+            <li>Matter, Atoms aur Molecules</li>
+            <li>Motion, Force aur Laws of Motion</li>
+            <li>Light — Reflection & Refraction</li>
+            <li>Life Processes aur Heredity</li>
+            <li>Chemical Reactions aur Acids-Bases</li>
+            <li>Practicals aur Diagrams ki tayyari</li>
+          </ul>
+          <a href="#contact" class="cc-enroll">Admission Lein →</a>
+        </div>
+      </div>
+
+      <!-- 11th & 12th Chemistry -->
+      <div class="course-card">
+        <div class="cc-head dark">
+          <div class="cc-class">Class 11th & 12th</div>
+          <div class="cc-title">Chemistry</div>
+          <div class="cc-subjects">
+            <span class="cc-subj">Organic</span>
+            <span class="cc-subj">Inorganic</span>
+            <span class="cc-subj">Physical</span>
+          </div>
+        </div>
+        <div class="cc-body">
+          <ul class="cc-list">
+            <li>Atomic Structure, Chemical Bonding</li>
+            <li>States of Matter, Thermodynamics</li>
+            <li>Organic Chemistry — Full IUPAC & Reactions</li>
+            <li>Electrochemistry aur Kinetics</li>
+            <li>p, d, f Block Elements</li>
+            <li>Board + Competitive exam dono ke liye</li>
+          </ul>
+          <a href="#contact" class="cc-enroll">Admission Lein →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div>
+        <div class="section-header">
+          <span class="eyebrow">Sampark</span>
+          <h2 class="section-title">Admission ya <span>Jankari</span> Lein</h2>
+          <div class="rule"></div>
+          <p class="section-body">Koi bhi sawaal ho ya admission lena ho — call karein ya niche form bhejein.</p>
+        </div>
+        <div class="contact-details">
+          <div class="cinfo-row">
+            <div class="cinfo-icon">📞</div>
+            <div>
+              <div class="cinfo-label">Phone</div>
+              <div class="cinfo-value"><a href="tel:+916307050621">+91 63070 50621</a></div>
+            </div>
+          </div>
+          <div class="cinfo-row">
+            <div class="cinfo-icon">📧</div>
+            <div>
+              <div class="cinfo-label">Email</div>
+              <div class="cinfo-value"><a href="mailto:dkkumar973475@gmail.com">dkkumar973475@gmail.com</a></div>
+            </div>
+          </div>
+          <div class="cinfo-row">
+            <div class="cinfo-icon">📍</div>
+            <div>
+              <div class="cinfo-label">Address</div>
+              <div class="cinfo-value">Kabrai, Mahoba, Uttar Pradesh</div>
+            </div>
+          </div>
+          <div class="cinfo-row">
+            <div class="cinfo-icon">🕐</div>
+            <div>
+              <div class="cinfo-label">Batch Timing</div>
+              <div class="cinfo-value">Morning: 7–9 AM &nbsp;|&nbsp; Evening: 5–7 PM</div>
+            </div>
+          </div>
+        </div>
+        <div class="map-box" style="margin-top:20px;">
+          <p>📌 <strong>Kabrai, Mahoba, Uttar Pradesh</strong> mein sthit hai Neeraj Classes.<br/>
+          Aas-paas ke gaanv aur mohalle ke students bhi aate hain. Personal visit ke liye pehle call zaroor karein.</p>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="contact-form">
+        <div class="form-title">Enquiry / Admission Form</div>
+        <div class="form-subtitle">Form bharo — hum 24 ghante mein sampark karenge.</div>
+        <div class="fg-row">
+          <div class="fg">
+            <label>Student ka Naam</label>
+            <input type="text" placeholder="Poora naam..."/>
+          </div>
+          <div class="fg">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="+91..."/>
+          </div>
+        </div>
+        <div class="fg">
+          <label>Class</label>
+          <select>
+            <option value="">-- Class chunein --</option>
+            <option>Class 9th – Maths</option>
+            <option>Class 9th – Science</option>
+            <option>Class 10th – Maths</option>
+            <option>Class 10th – Science</option>
+            <option>Class 11th – Chemistry</option>
+            <option>Class 12th – Chemistry</option>
+            <option>9th & 10th Dono (Maths + Science)</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Board</label>
+          <select>
+            <option value="">-- Board chunein --</option>
+            <option>UP Board</option>
+            <option>CBSE</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Address / Area</label>
+          <input type="text" placeholder="Mohalla, gaanv ya sheher..."/>
+        </div>
+        <div class="fg">
+          <label>Koi Sawaal?</label>
+          <textarea placeholder="Fees, timing, ya koi aur sawaal likhein..."></textarea>
+        </div>
+        <button class="submit-btn" onclick="submitForm()">Form Submit Karein →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-name">Neeraj Classes</div>
+        <p class="footer-brand-desc">Kabrai, Mahoba mein 9th–12th ke students ke liye Maths, Science aur Chemistry ki seedhi aur bharosemand coaching.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#education">Courses</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Courses</h4>
+        <ul>
+          <li><a href="#education">9th Maths & Science</a></li>
+          <li><a href="#education">10th Maths & Science</a></li>
+          <li><a href="#education">11th Chemistry</a></li>
+          <li><a href="#education">12th Chemistry</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2025 Neeraj Classes, Kabrai, Mahoba, UP. All rights reserved.</span>
+      <span class="footer-copy">📞 +91 63070 50621 &nbsp;·&nbsp; dkkumar973475@gmail.com</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleNav() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open'));
+  });
+
+  function submitForm() {
+    alert('Shukriya! Aapki enquiry submit ho gayi hai.\n\nHum jald hi aapse sampark karenge.\n\n📞 Direct call karein: +91 63070 50621');
+  }
+
+  // Active nav on scroll
+  const sections = document.querySelectorAll('section[id]');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) cur = s.id; });
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+    });
+  });
+</script>
+</body>
+</html>
